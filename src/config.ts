@@ -48,9 +48,9 @@ const hero = {
     id: 'hero',
     highlight: 'Hi, my name is',
     title: name,
-    subtitle: 'Product Manager who ships working prototypes',
+    subtitle: 'Product-focused builder',
     paragraphs: [
-      'I turn messy problems into products people use. I run 0 to 1 product discovery, design AI-powered workflows and go-to-market plans, and build working prototypes to test ideas fast.'
+      'I am that guy who tweaks that one small feature at 2 AM. I love finding growth opportunities hidden in the smallest details.'
     ],
     footer: {
         icon: 'programming',
@@ -70,10 +70,10 @@ const about = {
         meta: 'Pilani · Oct 2022 to Jul 2026',
     },
     paragraphs: [
-        'I am a product manager who likes to build. I have worked on product and program teams at InMobi, Areete Business Solutions and the Delhi Metro Rail Corporation, covering everything from user research and discovery to shipping workflows that people use every day.',
-        'I studied Civil Engineering at BITS Pilani (2022 to 2026), but most of my time went into product work: scoping MVPs, researching users, and building prototypes with AI development tools. One prototype, a social app for offline meetups, secured Rs. 50,000 in seed funding. A food-ordering MVP I designed for our college fest drove Rs. 5L+ in revenue on day one.',
-        'I care about AI features that are genuinely useful and safe: picking the right problem, designing the workflow and guardrails, and measuring whether it worked.',
-        'On the side I build and open-source small apps, like <a class="link" href="https://github.com/Raaandam/LiftLog" target="_blank" rel="noopener noreferrer">LiftLog</a>, an offline workout tracker, and <a class="link" href="https://github.com/Cuckcoderr/tripwire-app-blocker" target="_blank" rel="noopener noreferrer">Tripwire</a>, a privacy-first app blocker for Android.',
+        'I have worked on product and program teams at InMobi, Areete and the DMRC, covering everything from user research to shipping workflows that people use every day.',
+    'I studied Civil Engineering at BITS Pilani (2022 to 2026), but most of my time went into research projects and product work. One of my prototypes, a social app for offline meetups secured Rs. 50,000 in seed funding. A food-ordering MVP I designed for our college fest drove Rs. 5L+ in revenue.',
+      'My research project was awarded with a grant worth Rs. 2.5L under SPARKLE initiative.',
+        'On the side I build apps of my own like <a class="link" href="https://drive.google.com/drive/folders/1TM_gReB-2-sTYx3SYha7MNP9HIdFxSRY" target="_blank" rel="noopener noreferrer">Bunty</a>: an AI entertainment companion for Indian users, <a class="link" href="https://github.com/Raaandam/LiftLog" target="_blank" rel="noopener noreferrer">LiftLog</a>: an offline workout tracker and <a class="link" href="https://github.com/Cuckcoderr/tripwire-app-blocker" target="_blank" rel="noopener noreferrer">Tripwire</a>: a privacy-first app blocker for Android.',
     ],
 };
 
@@ -120,38 +120,14 @@ const expertise = {
         {
             header: {
                 icon: 'flat-color-icons:template',
-                title: 'Product strategy and discovery',
+                title: 'Product discovery &amp; analytics',
             },
             paragraphs: [
-                'Leading 0 to 1 discovery with user research, pain-point mapping and competitive analysis, then turning it into MVP scope, roadmaps and PRDs. Planning go-to-market, such as a 3-phase playbook from 0 to 500K MAU with a freemium-to-subscription model.',
+                'Identifying opportunities through user research, competitive analysis and data. Defining MVPs, prioritizing features and measuring impact through funnels and experimentation.',
             ],
             skills: [
                 { label: 'Figma', icon: 'logos:figma' },
                 { label: 'Jira', icon: 'logos:jira' },
-            ],
-        },
-        {
-            header: {
-                icon: 'flat-color-icons:services',
-                title: 'AI product and workflow design',
-            },
-            paragraphs: [
-                'Designing LLM-powered features and automations with guardrails and safety in mind, and prototyping them quickly with AI development tools.',
-            ],
-            skills: [
-                { label: 'n8n', icon: 'logos:n8n' },
-                { label: 'Claude Code', icon: 'logos:claude-icon' },
-            ],
-        },
-        {
-            header: {
-                icon: 'flat-color-icons:view-details',
-                title: 'Analytics and experimentation',
-            },
-            paragraphs: [
-                'Funnel analysis, A/B testing and dashboards to find friction and check whether a change actually worked.',
-            ],
-            skills: [
                 { label: 'Google Analytics', icon: 'logos:google-analytics' },
                 { label: 'Power BI', icon: 'logos:microsoft-power-bi' },
                 { label: 'Excel', icon: 'mdi:microsoft-excel' },
@@ -160,15 +136,41 @@ const expertise = {
         },
         {
             header: {
-                icon: 'flat-color-icons:support',
-                title: 'Product operations',
+                icon: 'flat-color-icons:services',
+                title: 'AI product &amp; workflow design',
             },
             paragraphs: [
-                'Redesigning internal workflows and tooling to cut cycle times, from Salesforce opportunity flows and role hierarchies to automations that replace manual work.',
+                'Designing AI-powered features, LLM workflows and automations with appropriate guardrails. Rapidly prototyping ideas into functional products.',
             ],
             skills: [
-                { label: 'Salesforce', icon: 'logos:salesforce' },
+                { label: 'Claude Code', icon: 'logos:claude-icon' },
                 { label: 'n8n', icon: 'logos:n8n' },
+            ],
+        },
+        {
+            header: {
+                icon: 'flat-color-icons:view-details',
+                title: 'Execution &amp; alignment',
+            },
+            paragraphs: [
+                'Translating product strategy into roadmaps, PRDs and actionable requirements. Aligning cross-functional teams to drive execution from idea to launch.',
+            ],
+            skills: [
+                { label: 'Jira', icon: 'logos:jira' },
+            ],
+        },
+        {
+            header: {
+                icon: 'flat-color-icons:support',
+                title: 'Product operations &amp; optimization',
+            },
+            paragraphs: [
+                'Streamlining internal workflows, improving operational efficiency and building automations to eliminate repetitive manual work.',
+            ],
+            skills: [
+                { label: 'n8n', icon: 'logos:n8n' },
+                { label: 'Excel', icon: 'mdi:microsoft-excel' },
+                { label: 'Salesforce', icon: 'logos:salesforce' },
             ],
         },
     ],
@@ -243,7 +245,7 @@ const projects = {
             },
             paragraphs: [
                 'A screen-overlay AI companion for Indian users. I built a functional APK prototype and defined the product vision and moat.',
-                'I also wrote a 3-phase go-to-market playbook (0 to 500K MAU), designed a freemium-to-subscription monetization model, and identified 5 critical scaling risks with resilience frameworks.',
+                'I also wrote a 3-phase go-to-market playbook (0 to 500K MAU), designed a freemium-to-subscription monetization model and identified 5 critical scaling risks with resilience frameworks.',
             ],
             skills: [
                 { label: 'Android', icon: 'logos:android-icon' },
