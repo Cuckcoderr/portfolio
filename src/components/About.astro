@@ -1,0 +1,47 @@
+---
+import Card from './Card.astro';
+import Section from './Section.astro';
+
+interface Props {
+	id: string;
+    header?: {
+        icon?: string;
+        title: string;
+    };
+    education?: {
+        header: {
+            icon?: string;
+            title: string;
+        };
+        org: string;
+        degree?: string;
+        meta?: string;
+    };
+    paragraphs: string[];
+    footer?: {
+        icon?: string;
+        iconClass?: string;
+    };
+}
+
+const { 
+    id,
+    header,
+    education,
+    paragraphs,
+    footer,
+} = Astro.props;
+---
+<Section {id} {header} {footer}>
+    { paragraphs && paragraphs.map(paragraph => <p class="pb-4" data-animate set:html={paragraph}/> ) }
+    {
+        education &&
+        <div class="mt-4">
+            <Card header={education.header} padding={0} compact>
+                <p class="font-medium" data-animate>{education.org}</p>
+                { education.degree && <p data-animate>{education.degree}</p> }
+                { education.meta && <p class="date-text text-sm" data-animate>{education.meta}</p> }
+            </Card>
+        </div>
+    }
+</Section>

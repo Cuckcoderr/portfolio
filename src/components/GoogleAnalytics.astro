@@ -1,0 +1,30 @@
+---
+// Accepts either:
+//   - a Google Tag Manager container ID  ('GTM-XXXXXXX')  -> standard GTM loader
+//   - a GA4 Measurement ID               ('G-XXXXXXXXXX') -> gtag.js, run off the main thread via Partytown
+export interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
+const isGtm = id.toUpperCase().startsWith('GTM-');
+---
+{ isGtm ? (
+    <script is:inline define:vars={{ id }}>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
+        j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',id);
+    </script>
+) : (
+    <>
+        <script is:inline async type="text/partytown" src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+        <script is:inline define:vars={{ id }} type="text/partytown">
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', id);
+        </script>
+    </>
+) }

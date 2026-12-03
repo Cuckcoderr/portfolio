@@ -1,0 +1,82 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import resumeImage from '../assets/resume.png'; // rendered from public/resume.pdf by scripts/render-resume.py
+import Card from './Card.astro';
+import Section from './Section.astro';
+
+interface Props {
+  id: string;
+  header?: {
+    icon?: string;
+    title: string;
+  };
+  items: {
+    header: {
+      icon?: string;
+      title: string;
+    };
+    org?: string;   // company / institution (normal text)
+    meta?: string;  // location and duration (darker text)
+    bullets?: string[];
+  }[];
+  // Optional resume shown below the cards as an image of the PDF (file must be in /public).
+  resume?: {
+    src: string;
+    title: string;
+    downloadName?: string;
+    lastUpdated?: string;
+  };
+  footer?: {
+    icon?: string;
+    iconClass?: string;
+  };
+}
+
+const { id, header, items, resume, footer } = Astro.props;
+---
+
+<Section {id} {header} {footer}>
+  <div class="space-y-6">
+    {
+      items.map(item => (
+        <Card header={item.header} padding={0} compact>
+          { item.org && <p class="font-medium" data-animate>{item.org}</p> }
+          { item.meta && <p class="date-text text-sm" data-animate>{item.meta}</p> }
+          {
+            item.bullets && item.bullets.length > 0 &&
+            <ul class="list-disc pl-5 space-y-2 mt-4">
+              { item.bullets.map(bullet => <li data-animate set:html={bullet} />) }
+            </ul>
+          }
+        </Card>
+      ))
+    }
+    {
+      resume &&
+      <Card header={{ icon: 'mdi:file-document-outline', title: resume.title }}>
+        <div class="flex flex-wrap gap-3 mb-4" data-animate>
+          <a class="btn px-3 py-1 text-sm [&>[data-icon]]:w-4 [&>[data-icon]]:h-4" href={resume.src} download={resume.downloadName} data-animate>
+            <Icon name="mdi:download" class="w-4 h-4" />
+            <span class="ml-1.5">Download PDF</span>
+          </a>
+          <a class="btn px-3 py-1 text-sm [&>[data-icon]]:w-4 [&>[data-icon]]:h-4" href={resume.src} target="_blank" rel="noopener noreferrer" data-animate>
+            <Icon name="material-symbols:open-in-new" class="w-4 h-4" />
+            <span class="ml-1.5">Open in new tab</span>
+          </a>
+        </div>
+<a href={resume.src} target="_blank" rel="noopener noreferrer" class="block mx-auto max-w-3xl" aria-label="Open the resume PDF in a new tab" data-animate>
+          <Image
+            src={resumeImage}
+            alt="Resume of Amardeep Singh Grewal: education, experience at InMobi, Areete Business Solutions and DMRC, projects, positions of responsibility and skills. Download the PDF for the full text."
+            widths={[640, 960, 1280, 1530]}
+            sizes="(max-width: 768px) 100vw, 768px"
+            class="w-full h-auto rounded-lg border border-outline-variant shadow-md"
+            loading="lazy"
+          />
+        </a>
+        { resume.lastUpdated && <p class="mt-4 text-sm meta-text text-center" data-animate>Last updated: {resume.lastUpdated}</p> }
+      </Card>
+    }
+  </div>
+</Section>

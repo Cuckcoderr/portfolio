@@ -1,0 +1,38 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "author": "Amardeep Singh Grewal (https://github.com/Cuckcoderr)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/partytown": "^2.1.9",
+    "astro": "^7.4.14",
+    "astro-icon": "^1.2.0",
+    "inter-ui": "^4.1.0",
+    "motion": "^11.18.1",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@iconify-json/devicon": "^1.2.11",
+    "@iconify-json/flat-color-icons": "^1.2.1",
+    "@iconify-json/logos": "^1.2.4",
+    "@iconify-json/material-symbols": "^1.2.12",
+    "@iconify-json/mdi": "^1.2.2",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.30.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "private": true
+}
